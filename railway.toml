@@ -1,0 +1,7 @@
+[build]
+builder = "NIXPACKS"
+
+[deploy]
+# Replaces the old Docker entrypoint migration step
+releaseCommand = "node build/ace.js migration:run --force"
+startCommand = "npm start"
