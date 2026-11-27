@@ -17,7 +17,8 @@ export default defineConfig({
     }),
   ],
   server: {
-    allowedHosts: ['starter-template-96pc.onrender.com'],
+    // Allow Railway (and local) hosts when Vite middleware is active
+    allowedHosts: ['.up.railway.app', '.railway.app', 'localhost'],
   },
   resolve: {
     alias: {
