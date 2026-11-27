@@ -9,7 +9,16 @@ DB_DATABASE="${DB_DATABASE:-app}"
 # ─── Initialise PG data directory if empty ───
 if [ ! -s "$PGDATA/PG_VERSION" ]; then
   echo "Initialising PostgreSQL data directory…"
-  su-exec postgres initdb --auth=md5 --pwfile=<(echo "$DB_PASSWORD") -U "$DB_USER"
+
+  # Write password to a real file — process substitution (/dev/fd/N) fails under
+  # su-exec because the postgres user cannot read the parent shell's fd.
+  PWFILE="$(mktemp)"
+  printf '%s\n' "$DB_PASSWORD" > "$PWFILE"
+  chown postgres:postgres "$PWFILE"
+  chmod 600 "$PWFILE"
+
+  su-exec postgres initdb --auth=md5 --pwfile="$PWFILE" -U "$DB_USER"
+  rm -f "$PWFILE"
 
   # Allow local + TCP/IP connections with md5 auth
   {
