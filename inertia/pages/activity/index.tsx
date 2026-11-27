@@ -3,7 +3,6 @@ import { useState } from 'react'
 import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
 import { StatusBadge } from '@/components/farm/status-badge'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { AppCard } from '@/components/ui/app-card'
 import { Button } from '@/components/ui/button'
 import { FormField } from '@/components/ui/form_field'
@@ -81,7 +80,6 @@ export default function ActivityPage() {
           description={
             ownOnly ? 'Your farm activity log.' : 'Who changed what and when across the farm.'
           }
-          actions={<SyncIndicator />}
         />
 
         <AppCard title='Filters'>

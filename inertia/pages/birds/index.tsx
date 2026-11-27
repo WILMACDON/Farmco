@@ -5,7 +5,6 @@ import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
 import { EntryMenu } from '@/components/farm/entry-menu'
 import { StatusBadge } from '@/components/farm/status-badge'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { AppCard } from '@/components/ui/app-card'
 import { BaseModal } from '@/components/ui/base-modal'
 import { FormField } from '@/components/ui/form_field'
@@ -144,7 +143,6 @@ export default function BirdsPage() {
     const ok = await farmMutate({
       path: '/farm/birds',
       data: payload,
-      offlineType: 'birds',
       successMessage: entryMeta[activeEntry].success(quantity),
       errorFallback: 'Unable to record bird movement.',
     })
@@ -186,7 +184,6 @@ export default function BirdsPage() {
                 ]}
                 onSelect={(id) => openEntry(id as Direction)}
               />
-              <SyncIndicator />
             </>
           }
         />

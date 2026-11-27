@@ -168,23 +168,6 @@ export class ExpenseService {
     return record
   }
 
-  async syncEntry(
-    workspaceId: string,
-    userId: string,
-    clientEntryId: string,
-    payload: ExpenseCreateInput,
-  ): Promise<{ recordId: string; created: boolean }> {
-    const existing = await ExpenseRecord.query()
-      .where('workspace_id', workspaceId)
-      .where('client_entry_id', clientEntryId)
-      .first()
-    if (existing) {
-      return { recordId: existing.id, created: false }
-    }
-    const record = await this.create(workspaceId, userId, { ...payload, clientEntryId })
-    return { recordId: record.id, created: true }
-  }
-
   async listForRange(
     workspaceId: string,
     options: ExpenseRangeOptions,

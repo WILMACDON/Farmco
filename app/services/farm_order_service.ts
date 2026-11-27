@@ -182,23 +182,6 @@ export class FarmOrderService {
     }
   }
 
-  async syncEntry(
-    workspaceId: string,
-    userId: string,
-    clientEntryId: string,
-    payload: CreateOrderInput,
-    farmRole?: FarmRole,
-  ): Promise<{ orderId: string; created: boolean }> {
-    const existing = await FarmOrder.query()
-      .where('workspace_id', workspaceId)
-      .where('client_entry_id', clientEntryId)
-      .first()
-    if (existing) return { orderId: existing.id, created: false }
-
-    const order = await this.create(workspaceId, userId, { ...payload, clientEntryId }, farmRole)
-    return { orderId: order.id, created: true }
-  }
-
   async update(
     workspaceId: string,
     userId: string,

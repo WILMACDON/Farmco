@@ -4,7 +4,6 @@ import { useState } from 'react'
 import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
 import { StatusBadge } from '@/components/farm/status-badge'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { AppCard } from '@/components/ui/app-card'
 import { Button } from '@/components/ui/button'
 import { DatePicker } from '@/components/ui/date-picker'
@@ -201,7 +200,6 @@ export default function OrdersPage({
       : await farmMutate({
           path: '/farm/orders',
           data: payload,
-          offlineType: 'orders',
           successMessage: 'Order created.',
           errorFallback: 'Unable to create order.',
         })
@@ -239,7 +237,6 @@ export default function OrdersPage({
           description='Customer egg orders and fulfilment.'
           actions={
             <div className='flex flex-wrap items-center gap-2'>
-              <SyncIndicator />
               <Button
                 size='lg'
                 className='min-h-11'

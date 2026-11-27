@@ -2,7 +2,6 @@ import { Head, Link, usePage } from '@inertiajs/react'
 import { AlertTriangle, Bird, Egg, Package, Wheat } from 'lucide-react'
 import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { AppCard } from '@/components/ui/app-card'
 import { buttonVariants } from '@/components/ui/button'
@@ -70,11 +69,7 @@ export default function Dashboard() {
     <DashboardLayout>
       <Head title='Dashboard' />
       <div className='space-y-6 animate-fade-in-up pb-20 md:pb-0'>
-        <PageHeader
-          title='Today on the farm'
-          description={`Live snapshot for ${name}.`}
-          actions={<SyncIndicator />}
-        />
+        <PageHeader title='Today on the farm' description={`Live snapshot for ${name}.`} />
 
         {(snapshot.alerts.lowFeed || snapshot.alerts.needsReview) && (
           <div className='space-y-3'>

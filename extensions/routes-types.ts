@@ -47,8 +47,6 @@ export const API_ROUTES = {
     '/farm/users/invite',
     '/farm/users/deactivate',
     '/farm/users/reactivate',
-    '/farm/sync',
-    '/farm/sync/resolve-review',
     '/workspace-invitations/accept',
     '/notifications/mark-as-read',
     '/notifications/mark-all-as-read'] as const,

@@ -111,28 +111,6 @@ export class FeedInventoryService {
     return { recordId: record.id, needsReview: record.needsReview }
   }
 
-  async syncEntry(
-    workspaceId: string,
-    userId: string,
-    clientEntryId: string,
-    payload: FeedMovementInput,
-  ): Promise<{ recordId: string; created: boolean; needsReview: boolean }> {
-    const existing = await FeedRecord.query()
-      .where('workspace_id', workspaceId)
-      .where('client_entry_id', clientEntryId)
-      .first()
-    if (existing) {
-      return { recordId: existing.id, created: false, needsReview: existing.needsReview }
-    }
-    const record = await this.applyMovement(
-      workspaceId,
-      userId,
-      { ...payload, clientEntryId },
-      { allowNeedsReview: true },
-    )
-    return { recordId: record.id, created: true, needsReview: record.needsReview }
-  }
-
   async add(options: {
     workspaceId: string
     userId: string

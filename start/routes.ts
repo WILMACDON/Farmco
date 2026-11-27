@@ -47,7 +47,6 @@ const FarmStatsController = () => import('#controllers/farm_stats_controller')
 const FarmActivityController = () => import('#controllers/farm_activity_controller')
 const FarmUsersController = () => import('#controllers/farm_users_controller')
 const OrgSettingsController = () => import('#controllers/org_settings_controller')
-const FarmSyncController = () => import('#controllers/farm_sync_controller')
 const DevEmailsController = () => import('#controllers/dev_emails_controller')
 
 router.on('/').renderInertia('home')
@@ -259,9 +258,6 @@ router
 
     router.get('/settings', [OrgSettingsController, 'show'])
     router.put('/settings', [OrgSettingsController, 'update'])
-
-    router.post('/sync', [FarmSyncController, 'sync'])
-    router.post('/sync/resolve-review', [FarmSyncController, 'resolveNeedsReview'])
   })
   .prefix('api/v1/farm')
   .use([middleware.auth(), middleware.workspaceOnboarding(), middleware.forcePasswordChange()])

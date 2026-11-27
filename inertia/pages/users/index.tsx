@@ -5,7 +5,6 @@ import { toast } from 'sonner'
 import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
 import { StatusBadge } from '@/components/farm/status-badge'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { AppCard } from '@/components/ui/app-card'
 import { Button } from '@/components/ui/button'
@@ -208,7 +207,6 @@ export default function UsersPage() {
           description='Invite workers and managers. Temporary passwords show once.'
           actions={
             <div className='flex flex-wrap items-center gap-2'>
-              <SyncIndicator />
               <Button
                 size='lg'
                 className='min-h-11'

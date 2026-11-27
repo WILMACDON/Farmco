@@ -5,7 +5,6 @@ import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
 import { EntryMenu } from '@/components/farm/entry-menu'
 import { StatusBadge } from '@/components/farm/status-badge'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { AppCard } from '@/components/ui/app-card'
 import { BaseModal } from '@/components/ui/base-modal'
@@ -100,7 +99,6 @@ export default function FeedPage() {
         bags: bagsNum,
         note: note.trim() || null,
       },
-      offlineType: 'feed',
       successMessage: entryMeta[activeEntry].success(bagsNum),
       errorFallback: 'Unable to record feed movement.',
     })
@@ -136,7 +134,6 @@ export default function FeedPage() {
                 ]}
                 onSelect={(id) => openEntry(id as Direction)}
               />
-              <SyncIndicator />
             </>
           }
         />

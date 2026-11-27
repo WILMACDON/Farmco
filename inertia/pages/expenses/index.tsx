@@ -3,7 +3,6 @@ import { Download, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { AppCard } from '@/components/ui/app-card'
 import { BaseModal } from '@/components/ui/base-modal'
 import { Button } from '@/components/ui/button'
@@ -151,7 +150,6 @@ export default function ExpensesPage() {
         amount: amountNum,
         note: note.trim() || null,
       },
-      offlineType: 'expenses',
       successMessage: 'Expense recorded.',
       errorFallback: 'Unable to record expense.',
     })
@@ -170,7 +168,6 @@ export default function ExpensesPage() {
           description='Track farm costs in naira and download period reports.'
           actions={
             <div className='flex flex-wrap items-center gap-2'>
-              <SyncIndicator />
               {(['7d', '30d'] as const).map((opt) => (
                 <Button
                   key={opt}

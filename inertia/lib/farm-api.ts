@@ -3,7 +3,6 @@ import axios from 'axios'
 import { toast } from 'sonner'
 import { type ServerErrorResponse, serverErrorResponder } from '@/lib/error'
 import api from '@/lib/http'
-import { enqueueOfflineEntry, type OfflineEntryType } from '@/lib/offline/queue'
 
 function readXsrfToken() {
   if (typeof document === 'undefined') return null
@@ -60,8 +59,7 @@ export async function farmMutate<T>(options: {
   successMessage?: string
   errorFallback?: string
   reload?: boolean
-  offlineType?: OfflineEntryType
-}): Promise<T | null | { queued: true }> {
+}): Promise<T | null> {
   const {
     path,
     method = 'post',
@@ -69,18 +67,7 @@ export async function farmMutate<T>(options: {
     successMessage,
     errorFallback,
     reload = true,
-    offlineType,
   } = options
-
-  if (typeof navigator !== 'undefined' && !navigator.onLine && offlineType) {
-    await enqueueOfflineEntry(offlineType, {
-      ...(typeof data === 'object' && data ? (data as Record<string, unknown>) : {}),
-      clientEntryId: crypto.randomUUID(),
-      recordedAt: new Date().toISOString(),
-    })
-    toast.success('Saved offline. Waiting to sync.')
-    return { queued: true }
-  }
 
   try {
     const result = method === 'put' ? await farmPut<T>(path, data) : await farmPost<T>(path, data)

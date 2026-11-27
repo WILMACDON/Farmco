@@ -5,7 +5,6 @@ import { DashboardLayout } from '@/components/dashboard/layout'
 import { PageHeader } from '@/components/dashboard/page_header'
 import { EntryMenu } from '@/components/farm/entry-menu'
 import { StatusBadge } from '@/components/farm/status-badge'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { AppCard } from '@/components/ui/app-card'
 import { BaseModal } from '@/components/ui/base-modal'
 import { FormField } from '@/components/ui/form_field'
@@ -122,7 +121,6 @@ export default function EggsPage() {
         reason: activeEntry === 'remove' ? reason.trim() : undefined,
         note: note.trim() || null,
       },
-      offlineType: 'eggs',
       successMessage:
         activeEntry === 'add'
           ? `${formatEggSize(size)} eggs collected.`
@@ -161,7 +159,6 @@ export default function EggsPage() {
                 ]}
                 onSelect={(id) => openEntry(id as Direction)}
               />
-              <SyncIndicator />
             </>
           }
         />

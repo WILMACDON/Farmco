@@ -62,8 +62,7 @@ export default function Home(props: SharedProps) {
               Farmco
             </h1>
             <p className='animate-fade-in-up-delay-1 mt-4 max-w-md text-lg text-primary-foreground/90 md:text-xl'>
-              Record birds, eggs, and feed. Track orders. Know who changed what — even when the
-              signal drops.
+              Record birds, eggs, and feed. Track orders. Know who changed what and when.
             </p>
             <div className='animate-fade-in-up-delay-2 mt-8 flex flex-wrap gap-3'>
               {isLoggedIn ? (
@@ -140,31 +139,6 @@ export default function Home(props: SharedProps) {
               </li>
             ))}
           </ul>
-        </div>
-      </section>
-
-      {/* Works offline */}
-      <section className='border-b border-border px-6 py-20 md:py-28'>
-        <div className='mx-auto grid max-w-screen-xl items-center gap-12 lg:grid-cols-2 lg:gap-16'>
-          <div>
-            <h2 className='font-display text-3xl font-bold tracking-tight text-foreground md:text-4xl'>
-              Works when the signal drops
-            </h2>
-            <p className='mt-4 text-lg text-muted-foreground'>
-              Record in the coop anyway. Changes sync when you are back online — and every edit
-              keeps who changed what and when.
-            </p>
-          </div>
-          <div className='relative aspect-[5/4] overflow-hidden rounded-[var(--radius-card)]'>
-            <img
-              src='/images/landing/coop.webp'
-              alt='Poultry farm setting'
-              width={1200}
-              height={800}
-              loading='lazy'
-              className='h-full w-full object-cover'
-            />
-          </div>
         </div>
       </section>
 

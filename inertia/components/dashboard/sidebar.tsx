@@ -24,7 +24,6 @@ import { AppLogo } from '@/components/app_logo'
 import { CommandPalette } from '@/components/command-palette'
 import { MobileBottomNav } from '@/components/dashboard/mobile-bottom-nav'
 import { WorkspaceSwitcher } from '@/components/dashboard/workspace-switcher'
-import { SyncIndicator } from '@/components/farm/sync-indicator'
 import { NotificationCenter } from '@/components/notifications/notification-center'
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
@@ -43,7 +42,6 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Sheet, SheetContent } from '@/components/ui/sheet'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { useOfflineQueue } from '@/hooks/use-offline-queue'
 import { useTheme } from '@/hooks/use-theme'
 import { cn } from '@/lib/utils'
 
@@ -152,11 +150,9 @@ function SidebarItem({ item }: { item: NavItem }) {
 function UserMenu({ user }: { user: RawUser }) {
   const { isOpen, isMobile } = useSidebar()
   const { theme, setTheme } = useTheme()
-  const { confirmLogout } = useOfflineQueue()
 
-  async function handleSignOut() {
-    const ok = await confirmLogout()
-    if (ok) router.visit('/logout')
+  function handleSignOut() {
+    router.visit('/logout')
   }
 
   return (
@@ -260,7 +256,6 @@ function SidebarContent({ sections, isAdmin }: { sections: NavSection[]; isAdmin
 
       {/* Footer */}
       <div className='space-y-2 border-t border-sidebar-border p-2'>
-        {(isOpen || isMobile) && <SyncIndicator className='w-full justify-start' />}
         <UserMenu user={user} />
       </div>
     </div>

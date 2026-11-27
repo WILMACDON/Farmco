@@ -187,31 +187,6 @@ export const expenseExportValidator = vine.compile(
   }),
 )
 
-export const farmSyncValidator = vine.compile(
-  vine.object({
-    entries: vine
-      .array(
-        vine.object({
-          type: vine.enum(['birds', 'eggs', 'feed', 'orders', 'expenses'] as const),
-          clientEntryId: vine.string().trim().minLength(1).maxLength(64),
-          payload: vine.any(),
-        }),
-      )
-      .minLength(1)
-      .maxLength(100),
-  }),
-)
-
-export const resolveNeedsReviewValidator = vine.compile(
-  vine.object({
-    entity: vine.enum(['birds', 'eggs', 'feed'] as const),
-    recordId: vine.string().trim().minLength(1),
-    resolution: vine.enum(['accept', 'correct', 'reject'] as const),
-    correction: vine.any().optional(),
-    reason: vine.string().trim().minLength(1).maxLength(500).optional(),
-  }),
-)
-
 export function parseOptionalDateTime(value?: string | null): DateTime | undefined {
   if (!value) return undefined
   const parsed = DateTime.fromISO(value)
