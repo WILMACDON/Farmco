@@ -86,7 +86,9 @@ export function formatBirdBucket(health: string | null | undefined, production: 
       ? 'Non-laying'
       : production === 'chick'
         ? 'Chick'
-        : production.charAt(0).toUpperCase() + production.slice(1)
+        : production === 'broilers'
+          ? 'Broilers'
+          : production.charAt(0).toUpperCase() + production.slice(1)
   if (production === 'chick' || !health) return prod
   const healthLabel = health.charAt(0).toUpperCase() + health.slice(1)
   return `${healthLabel} · ${prod}`

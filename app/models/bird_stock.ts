@@ -5,7 +5,7 @@ import SuperBaseModel from './super_base.js'
 import Workspace from './workspace.js'
 
 export type BirdHealth = 'well' | 'sick'
-export type BirdProduction = 'laying' | 'non_laying' | 'chick'
+export type BirdProduction = 'laying' | 'non_laying' | 'chick' | 'broilers'
 
 export default class BirdStock extends SuperBaseModel {
   static table = 'bird_stocks'

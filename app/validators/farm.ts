@@ -5,7 +5,7 @@ const optionalClientEntryId = vine.string().trim().minLength(1).maxLength(64).op
 const optionalNote = vine.string().trim().maxLength(2000).optional().nullable()
 
 const birdHealth = vine.enum(['well', 'sick'] as const)
-const birdProduction = vine.enum(['laying', 'non_laying', 'chick'] as const)
+const birdProduction = vine.enum(['laying', 'non_laying', 'chick', 'broilers'] as const)
 const eggSize = vine.enum(['small', 'medium', 'large', 'mixed'] as const)
 
 export const birdMovementValidator = vine.compile(

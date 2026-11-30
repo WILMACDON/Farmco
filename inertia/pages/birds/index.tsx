@@ -22,7 +22,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { farmMutate, formatBirdBucket, formatDateTime, formatNumber } from '@/lib/farm-api'
 
 type BirdHealth = 'well' | 'sick'
-type BirdProduction = 'laying' | 'non_laying' | 'chick'
+type BirdProduction = 'laying' | 'non_laying' | 'chick' | 'broilers'
 type Direction = 'add' | 'remove' | 'move'
 
 interface BirdBucket {
@@ -288,6 +288,7 @@ export default function BirdsPage() {
                   <SelectItem value='laying'>Laying</SelectItem>
                   <SelectItem value='non_laying'>Non-laying</SelectItem>
                   <SelectItem value='chick'>Chick</SelectItem>
+                  <SelectItem value='broilers'>Broilers</SelectItem>
                 </SelectContent>
               </Select>
             </FormField>
@@ -328,6 +329,7 @@ export default function BirdsPage() {
                       <SelectItem value='laying'>Laying</SelectItem>
                       <SelectItem value='non_laying'>Non-laying</SelectItem>
                       <SelectItem value='chick'>Chick</SelectItem>
+                      <SelectItem value='broilers'>Broilers</SelectItem>
                     </SelectContent>
                   </Select>
                 </FormField>
