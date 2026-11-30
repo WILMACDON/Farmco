@@ -2,6 +2,10 @@ import { BaseSchema } from '@adonisjs/lucid/schema'
 
 export default class extends BaseSchema {
   public async up() {
+    if (this.db.dialect.name !== 'postgres') {
+      return
+    }
+
     this.schema.raw('CREATE EXTENSION IF NOT EXISTS "uuid-ossp"')
 
     //enables for better text indexing and allows for similarity func
@@ -62,6 +66,10 @@ export default class extends BaseSchema {
   }
 
   public async down() {
+    if (this.db.dialect.name !== 'postgres') {
+      return
+    }
+
     this.schema.raw('DROP EXTENSION IF EXISTS "uuid-ossp"')
     this.schema.raw('DROP EXTENSION IF EXISTS pg_trgm;')
     this.schema.raw('DROP EXTENSION IF EXISTS fuzzystrmatch;')

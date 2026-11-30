@@ -6,19 +6,30 @@ import User from '#models/user'
 import Workspace from '#models/workspace'
 import type { WorkspaceRole } from '#models/workspace_member'
 import WorkspaceMember from '#models/workspace_member'
+import env from '#start/env'
 
 const SKIP_TRUNCATE_TABLES = new Set(['adonis_schema', 'adonis_schema_versions'])
 
 /**
- * Wipe all application tables. Uses a single CASCADE truncate to avoid
- * Postgres deadlocks from Lucid's parallel per-table db:truncate.
+ * Wipe all application tables between tests.
+ * Postgres: single CASCADE truncate. SQLite: delete with foreign keys off.
  */
 export async function resetDatabase() {
   const client = db.connection()
-  const tables = (await client.getAllTables(['public'])).filter(
+  const isSqlite = env.get('DB_CONNECTION') === 'sqlite'
+  const tables = (isSqlite ? await client.getAllTables() : await client.getAllTables(['public'])).filter(
     (table) => !SKIP_TRUNCATE_TABLES.has(table),
   )
   if (tables.length === 0) return
+
+  if (isSqlite) {
+    await db.rawQuery('PRAGMA foreign_keys = OFF')
+    for (const table of tables) {
+      await db.from(table).delete()
+    }
+    await db.rawQuery('PRAGMA foreign_keys = ON')
+    return
+  }
 
   const list = tables.map((t) => `"${t}"`).join(', ')
   await db.rawQuery(`TRUNCATE ${list} RESTART IDENTITY CASCADE`)

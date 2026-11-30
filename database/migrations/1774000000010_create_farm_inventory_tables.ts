@@ -1,9 +1,10 @@
 import { BaseSchema } from '@adonisjs/lucid/schema'
+import { stringPrimaryKey } from '#database/helpers/primary_key'
 
 export default class extends BaseSchema {
   async up() {
     this.schema.createTable('bird_stocks', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE')
       table.enum('health', ['well', 'sick']).nullable()
       table.enum('production', ['laying', 'non_laying', 'chick', 'broilers']).notNullable()
@@ -16,7 +17,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('bird_records', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE')
       table.string('user_id').notNullable().references('id').inTable('users').onDelete('RESTRICT')
       table.enum('direction', ['add', 'remove', 'move']).notNullable()
@@ -37,7 +38,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('egg_stocks', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE')
       table.enum('size', ['small', 'medium', 'large', 'mixed']).notNullable()
       table.integer('quantity_eggs').notNullable().defaultTo(0)
@@ -47,7 +48,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('egg_records', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE')
       table.string('user_id').notNullable().references('id').inTable('users').onDelete('RESTRICT')
       table.enum('size', ['small', 'medium', 'large', 'mixed']).notNullable()
@@ -66,7 +67,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('feed_stocks', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE').unique()
       table.decimal('bags', 12, 3).notNullable().defaultTo(0)
       table.timestamp('created_at')
@@ -74,7 +75,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('feed_records', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE')
       table.string('user_id').notNullable().references('id').inTable('users').onDelete('RESTRICT')
       table.enum('direction', ['add', 'remove']).notNullable()
@@ -90,7 +91,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('activity_logs', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE')
       table.string('user_id').notNullable().references('id').inTable('users').onDelete('RESTRICT')
       table.string('action').notNullable()
@@ -108,7 +109,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('orders', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('workspace_id').notNullable().references('id').inTable('workspaces').onDelete('CASCADE')
       table.string('customer_name').notNullable()
       table.string('contact').nullable()
@@ -126,7 +127,7 @@ export default class extends BaseSchema {
     })
 
     this.schema.createTable('order_items', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table.string('order_id').notNullable().references('id').inTable('orders').onDelete('CASCADE')
       table.enum('size', ['small', 'medium', 'large', 'mixed']).notNullable()
       table.integer('crates').notNullable()

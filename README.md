@@ -53,18 +53,15 @@ App: http://localhost:3333
 
 ```bash
 npm run dev          # HMR server
-npm run test         # Japa — needs local Postgres DB from .env.test (default app_test)
+npm run test         # Japa — SQLite via .env.test (no Docker/Postgres)
 npm run typecheck
 npm run build
 ```
 
-Create the test database once:
+Tests use SQLite via `.env.test` (`DB_CONNECTION=sqlite`) — never point tests at your development database.
 
 ```bash
-createdb app_test   # or via your Postgres client
-# ensure .env.test DB_* points at it, then:
-node ace migration:run --connection=postgres
-npm run test
+npm test
 ```
 
 `CACHE_STORE=memoryOnly` in `.env.test` skips Redis during tests.

@@ -1,9 +1,10 @@
 import { BaseSchema } from '@adonisjs/lucid/schema'
+import { stringPrimaryKey } from '#database/helpers/primary_key'
 
 export default class extends BaseSchema {
   async up() {
     this.schema.createTable('expense_records', (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary()
+      stringPrimaryKey(table, this)
       table
         .string('workspace_id')
         .notNullable()

@@ -15,8 +15,7 @@ const isTest = env.get('NODE_ENV') === 'test'
 const baseChecks = [
   new DiskSpaceCheck().failWhenExceeds(99),
   new MemoryHeapCheck(),
-  ...(isTest ? [] : [new DbCheck(db.connection('sqlite'))]),
-  new DbCheck(db.connection('postgres')),
+  new DbCheck(db.connection()),
   new DbConnectionCountCheck(db.connection()),
   new MemoryRSSCheck().warnWhenExceeds('600 mb').failWhenExceeds('800 mb'),
 ]

@@ -1,11 +1,12 @@
 import { BaseSchema } from '@adonisjs/lucid/schema'
+import { stringPrimaryKey } from '#database/helpers/primary_key'
 
 export default class extends BaseSchema {
   protected tableName = 'blog_categories'
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary().unique().notNullable()
+      stringPrimaryKey(table, this).unique()
 
       table.string('name').notNullable()
       table.string('slug').notNullable().unique()

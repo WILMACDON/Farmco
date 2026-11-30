@@ -1,3 +1,4 @@
+import { mkdirSync } from 'node:fs'
 import { authApiClient } from '@adonisjs/auth/plugins/api_client'
 import app from '@adonisjs/core/services/app'
 import testUtils from '@adonisjs/core/services/test_utils'
@@ -36,7 +37,12 @@ export const plugins: Config['plugins'] = [
  * The teardown functions are executed after all the tests
  */
 export const runnerHooks: Required<Pick<Config, 'setup' | 'teardown'>> = {
-  setup: [],
+  setup: [
+    () => {
+      mkdirSync(app.tmpPath(), { recursive: true })
+    },
+    () => testUtils.db().migrate(),
+  ],
   teardown: [],
 }
 

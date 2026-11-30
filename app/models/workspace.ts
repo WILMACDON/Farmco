@@ -1,7 +1,7 @@
 import { compose } from '@adonisjs/core/helpers'
 import { belongsTo, column, hasMany } from '@adonisjs/lucid/orm'
 import type { BelongsTo, HasMany } from '@adonisjs/lucid/types/relations'
-import { Auditable } from '@stouder-io/adonis-auditing'
+import { Auditable } from '#models/auditable_mixin'
 import type { DateTime } from 'luxon'
 import Plan from './plan.js'
 import SuperBaseModel from './super_base.js'

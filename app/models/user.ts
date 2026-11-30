@@ -34,7 +34,10 @@ export default class User extends compose(SuperBaseModel, AuthFinder) {
   @column()
   declare status: 'active' | 'inactive'
 
-  @column()
+  @column({
+    prepare: (value: boolean) => (value ? 1 : 0),
+    consume: (value: boolean | number) => Boolean(value),
+  })
   declare mustChangePassword: boolean
 
   @column()
@@ -55,7 +58,10 @@ export default class User extends compose(SuperBaseModel, AuthFinder) {
   @column({})
   declare provider: 'local' | 'google' | 'github'
 
-  @column()
+  @column({
+    prepare: (value: boolean) => (value ? 1 : 0),
+    consume: (value: boolean | number) => Boolean(value),
+  })
   declare emailVerified: boolean
 
   @column.dateTime()

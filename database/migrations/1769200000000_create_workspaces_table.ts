@@ -1,11 +1,12 @@
 import { BaseSchema } from '@adonisjs/lucid/schema'
+import { stringPrimaryKey } from '#database/helpers/primary_key'
 
 export default class extends BaseSchema {
   protected tableName = 'workspaces'
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-      table.string('id').defaultTo(this.raw('nanoid()')).primary().unique().notNullable()
+      stringPrimaryKey(table, this).unique()
 
       table.string('name').notNullable()
       table.string('created_by_user_id').references('id').inTable('users').onDelete('CASCADE')

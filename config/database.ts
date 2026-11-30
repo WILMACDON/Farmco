@@ -3,7 +3,7 @@ import { defineConfig } from '@adonisjs/lucid'
 import env from '#start/env'
 
 const dbConfig = defineConfig({
-  connection: 'postgres',
+  connection: env.get('DB_CONNECTION'),
 
   connections: {
     postgres: {
@@ -23,9 +23,11 @@ const dbConfig = defineConfig({
     sqlite: {
       client: 'better-sqlite3',
       connection: {
-        filename: app.tmpPath('db.sqlite3'),
+        filename: app.tmpPath(env.get('NODE_ENV') === 'test' ? 'db.test.sqlite3' : 'db.sqlite3'),
       },
       useNullAsDefault: true,
+      // SQLite locks if multiple pool connections share a write transaction.
+      pool: { min: 1, max: 1 },
       migrations: {
         naturalSort: true,
         paths: ['database/migrations'],

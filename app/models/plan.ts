@@ -1,6 +1,6 @@
 import { compose } from '@adonisjs/core/helpers'
 import { column } from '@adonisjs/lucid/orm'
-import { Auditable } from '@stouder-io/adonis-auditing'
+import { Auditable } from '#models/auditable_mixin'
 import type { DateTime } from 'luxon'
 import SuperBaseModel from './super_base.js'
 

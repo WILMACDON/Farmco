@@ -1,9 +1,10 @@
-import { BaseModel, belongsTo, column } from '@adonisjs/lucid/orm'
+import { belongsTo, column } from '@adonisjs/lucid/orm'
 import type { BelongsTo } from '@adonisjs/lucid/types/relations'
 import type { DateTime } from 'luxon'
+import SuperBaseModel from './super_base.js'
 import User from './user.js'
 
-export default class PasswordReset extends BaseModel {
+export default class PasswordReset extends SuperBaseModel {
   @column({ isPrimary: true })
   declare id: string
 
@@ -22,10 +23,4 @@ export default class PasswordReset extends BaseModel {
 
   @belongsTo(() => User)
   declare user: BelongsTo<typeof User>
-
-  @column.dateTime({ autoCreate: true })
-  declare createdAt: DateTime
-
-  @column.dateTime({ autoCreate: true, autoUpdate: true })
-  declare updatedAt: DateTime
 }

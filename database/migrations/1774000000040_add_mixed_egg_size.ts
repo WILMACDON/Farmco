@@ -5,6 +5,8 @@ const TABLES = ['egg_stocks', 'egg_records', 'order_items'] as const
 
 export default class extends BaseSchema {
   async up() {
+    if (this.db.dialect.name !== 'postgres') return
+
     for (const table of TABLES) {
       this.schema.raw(`
         ALTER TABLE ${table} DROP CONSTRAINT IF EXISTS ${table}_size_check;
@@ -14,6 +16,8 @@ export default class extends BaseSchema {
   }
 
   async down() {
+    if (this.db.dialect.name !== 'postgres') return
+
     const previousValues = `('small', 'medium', 'large')`
     for (const table of TABLES) {
       this.schema.raw(`

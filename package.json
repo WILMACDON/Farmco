@@ -33,6 +33,7 @@
     "#policies/*": "./app/policies/*.js",
     "#abilities/*": "./app/abilities/*.js",
     "#database/*": "./database/*.js",
+    "#database/helpers/*": "./database/helpers/*.js",
     "#tests/*": "./tests/*.js",
     "#types/*": "./app/types/*.js",
     "#start/*": "./start/*.js",
