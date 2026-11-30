@@ -374,7 +374,12 @@ export class FarmOrderService {
       }
 
       const items = order.items.map((item) => ({ size: item.size, crates: item.crates }))
-      const check = await eggInventoryService.checkStockForItems(workspaceId, items, eggsPerCrate)
+      const check = await eggInventoryService.checkStockForItems(
+        workspaceId,
+        items,
+        eggsPerCrate,
+        trx,
+      )
       if (!check.ok) {
         const detail = check.shortfalls
           .map((s) => `${s.size}: need ${s.needed}, have ${s.available}`)

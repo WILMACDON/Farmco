@@ -244,8 +244,9 @@ export class EggInventoryService {
     workspaceId: string,
     items: Array<{ size: EggSize; crates: number }>,
     eggsPerCrate: number,
+    trx?: Transaction,
   ) {
-    const snapshot = await this.loadStock(workspaceId, eggsPerCrate)
+    const snapshot = await this.loadStock(workspaceId, eggsPerCrate, trx)
     const shortfalls: Array<{ size: EggSize; needed: number; available: number }> = []
     for (const item of items) {
       const needed = cratesAndLooseToEggs(item.crates, 0, eggsPerCrate)
