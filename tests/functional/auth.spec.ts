@@ -80,6 +80,8 @@ test.group('Auth', (group) => {
       fullName: 'John Doe',
       email: 'john-login@example.com',
       password: 'password123',
+      emailVerified: true,
+      emailVerifiedAt: DateTime.now(),
     })
 
     const response = await client
@@ -95,11 +97,36 @@ test.group('Auth', (group) => {
     response.assertBodyContains({ data: { user: { email: 'john-login@example.com' } } })
   })
 
+  test('should not login unverified user', async ({ client }) => {
+    await User.create({
+      fullName: 'John Doe',
+      email: 'john-unverified@example.com',
+      password: 'password123',
+      emailVerified: false,
+    })
+
+    const response = await client
+      .post('/api/v1/auth/login')
+      .json({
+        email: 'john-unverified@example.com',
+        password: 'password123',
+      })
+      .withCsrfToken()
+
+    response.assertStatus(403)
+    response.assertBodyContains({
+      error: 'Please verify your email before signing in. Check your inbox for the verification link.',
+      code: 'EMAIL_NOT_VERIFIED',
+    })
+  })
+
   test('should not login user with invalid credentials', async ({ client }) => {
     await User.create({
       fullName: 'John Doe',
       email: 'john-invalid@example.com',
       password: 'password123',
+      emailVerified: true,
+      emailVerifiedAt: DateTime.now(),
     })
 
     const response = await client
@@ -142,6 +169,8 @@ test.group('Auth', (group) => {
       fullName: 'John Doe',
       email: 'john-logout@example.com',
       password: 'password123',
+      emailVerified: true,
+      emailVerifiedAt: DateTime.now(),
     })
 
     const loginResponse = await client

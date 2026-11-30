@@ -107,6 +107,7 @@ router
     router.on('/login').renderInertia('login')
     router.post('/login', [AuthController, 'loginWeb'])
     router.on('/signup').renderInertia('signup')
+    router.on('/check-email').renderInertia('check-email')
     router.on('/forgot-password').renderInertia('forgot-password')
     router.on('/reset-password').renderInertia('reset-password')
   })
@@ -171,9 +172,7 @@ router
     router.post('/reset-password', [AuthController, 'resetPassword'])
     router.get('/verify-email', [AuthController, 'verifyEmail'])
     router.get('/verify-email-change', [AuthController, 'verifyEmailChange'])
-    router
-      .post('/verify-email/resend', [AuthController, 'resendVerificationEmail'])
-      .use(middleware.auth())
+    router.post('/verify-email/resend', [AuthController, 'resendVerificationEmail'])
   })
   .prefix('api/v1/auth')
   .use(throttle)

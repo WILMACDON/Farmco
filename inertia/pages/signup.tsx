@@ -21,13 +21,11 @@ interface SignupValues {
 export default function SignUp() {
   const { mutate: signup, isPending } = useMutation({
     mutationFn: (values: SignupValues) => api.post('/auth/signup', values),
-    onSuccess: () => {
-      toast.success('Account created successfully!', {
-        description: 'Redirecting to login...',
+    onSuccess: (_data, values) => {
+      toast.success('Account created!', {
+        description: 'Check your email to verify your account before signing in.',
       })
-      setTimeout(() => {
-        router.visit('/login')
-      }, 1000)
+      router.visit(`/check-email?email=${encodeURIComponent(values.email)}`)
     },
     onError: (err: ServerErrorResponse) => {
       const error = serverErrorResponder(err)

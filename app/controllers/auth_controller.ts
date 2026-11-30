@@ -16,6 +16,7 @@ import {
   createUserValidator,
   forgotPasswordValidator,
   loginValidator,
+  resendVerificationValidator,
   resetPasswordValidator,
 } from '#validators/auth'
 
@@ -121,6 +122,13 @@ export default class AuthController {
       return response.forbidden({ error: 'This account is inactive.' })
     }
 
+    if (!user.emailVerified) {
+      return response.forbidden({
+        error: 'Please verify your email before signing in. Check your inbox for the verification link.',
+        code: 'EMAIL_NOT_VERIFIED',
+      })
+    }
+
     await auth.use('web').login(user, remember)
     await user.merge({ lastLoginAt: now }).save()
     // Create or update session
@@ -169,6 +177,14 @@ export default class AuthController {
       if (user.status === 'inactive') {
         session.flashErrors({ message: 'This account is inactive.' })
         return response.redirect().status(303).toPath('/login')
+      }
+
+      if (!user.emailVerified) {
+        session.flashErrors({
+          message:
+            'Please verify your email before signing in. Check your inbox for the verification link.',
+        })
+        return response.redirect().status(303).toPath(`/check-email?email=${encodeURIComponent(user.email)}`)
       }
 
       await auth.use('web').login(user, remember)
@@ -333,14 +349,28 @@ export default class AuthController {
     return response.ok({ message: 'Email verified successfully' })
   }
 
-  async resendVerificationEmail({ auth, response, logger, mailer }: HttpContext) {
-    const user = auth.getUserOrFail()
+  async resendVerificationEmail({ auth, request, response, logger, mailer }: HttpContext) {
+    const { email } = await request.validateUsing(resendVerificationValidator)
+    let user = auth.user
+
+    if (!user) {
+      if (!email) {
+        return response.badRequest({ error: 'Email is required' })
+      }
+
+      user = await User.findBy('email', email)
+      if (!user) {
+        // Avoid leaking whether the account exists
+        return response.ok({
+          message: 'If an account exists for that email, a verification link has been sent.',
+        })
+      }
+    }
 
     if (user.emailVerified) {
       return response.badRequest({ error: 'Email is already verified' })
     }
 
-    // Generate new verification token
     const token = generateShortId(32)
     await user.merge({ token }).save()
 

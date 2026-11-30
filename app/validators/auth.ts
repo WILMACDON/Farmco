@@ -29,6 +29,12 @@ export const forgotPasswordValidator = vine.compile(
   }),
 )
 
+export const resendVerificationValidator = vine.compile(
+  vine.object({
+    email: vine.string().toLowerCase().trim().email().optional(),
+  }),
+)
+
 export const resetPasswordValidator = vine.compile(
   vine.object({
     newPassword: vine.string(),
