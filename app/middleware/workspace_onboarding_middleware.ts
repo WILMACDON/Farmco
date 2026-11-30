@@ -39,9 +39,16 @@ export default class WorkspaceOnboardingMiddleware {
       return ctx.response.redirect('/onboarding')
     }
 
-    // Auto-set the current workspace if none is selected
-    const currentWorkspaceId = ctx.session?.get('currentWorkspaceId')
-    if (!currentWorkspaceId) {
+    // Auto-set / repair the current workspace (missing or stale session id)
+    const currentWorkspaceId = ctx.session?.get('currentWorkspaceId') as string | undefined
+    if (currentWorkspaceId) {
+      const membership = await workspaceService.getMembership(currentWorkspaceId, user.id)
+      if (!membership) {
+        ctx.session?.forget('currentWorkspaceId')
+      }
+    }
+
+    if (!ctx.session?.get('currentWorkspaceId')) {
       const workspaces = await workspaceService.getUserWorkspaces(user.id)
       if (workspaces.length > 0) {
         ctx.session?.put('currentWorkspaceId', workspaces[0].id)

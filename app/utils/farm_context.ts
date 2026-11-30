@@ -15,23 +15,53 @@ export interface FarmContext {
 /**
  * Prefer flash + redirect for Inertia/HTML page visits over a bare JSON body.
  * Non-Inertia `/api/` callers still get JSON.
+ * Never redirects to the current path (avoids 303 loops on pages like /dashboard).
  */
 export function farmHttpError(
   ctx: HttpContext,
   status: 400 | 403,
   message: string,
-  redirectTo = '/dashboard',
+  redirectTo = '/workspaces',
 ) {
   const path = ctx.request.url()
   const isApi = path.startsWith('/api/')
   const prefersHtml = ctx.request.accepts(['html', 'json']) === 'html'
+  const safeRedirect =
+    redirectTo === path || redirectTo.startsWith(`${path}?`) ? '/workspaces' : redirectTo
 
   if (isInertiaRequest(ctx) || (!isApi && prefersHtml)) {
-    return inertiaAwareError(ctx, { status, message, redirectTo })
+    return inertiaAwareError(ctx, { status, message, redirectTo: safeRedirect })
   }
 
   if (status === 403) return ctx.response.forbidden({ error: message })
   return ctx.response.badRequest({ error: message })
+}
+
+/**
+ * Ensure session has a workspace the user can access. Recovers from missing or
+ * stale `currentWorkspaceId` (e.g. removed membership) so farm pages don't loop.
+ */
+async function resolveWorkspaceMembership(
+  ctx: HttpContext,
+  userId: string,
+): Promise<{ workspaceId: string; role: WorkspaceRole } | null> {
+  const sessionWorkspaceId = ctx.session.get('currentWorkspaceId') as string | undefined
+
+  if (sessionWorkspaceId) {
+    const membership = await workspaceService.getMembership(sessionWorkspaceId, userId)
+    if (membership) return { workspaceId: sessionWorkspaceId, role: membership.role }
+    ctx.session.forget('currentWorkspaceId')
+  }
+
+  const workspaces = await workspaceService.getUserWorkspaces(userId)
+  if (workspaces.length === 0) return null
+
+  const workspaceId = workspaces[0].id
+  const membership = await workspaceService.getMembership(workspaceId, userId)
+  if (!membership) return null
+
+  ctx.session.put('currentWorkspaceId', workspaceId)
+  return { workspaceId, role: membership.role }
 }
 
 /**
@@ -42,30 +72,24 @@ export async function requireFarmContext(
   ctx: HttpContext,
 ): Promise<FarmContext | { errorResponse: unknown }> {
   const user = ctx.auth.getUserOrFail()
-  const workspaceId = ctx.session.get('currentWorkspaceId') as string | undefined
+  const resolved = await resolveWorkspaceMembership(ctx, user.id)
 
-  if (!workspaceId) {
+  if (!resolved) {
     return {
       errorResponse: farmHttpError(
         ctx,
         400,
-        'No workspace selected. Switch to a workspace and try again.',
+        'No workspace selected. Create or join a workspace and try again.',
+        '/onboarding',
       ),
-    }
-  }
-
-  const membership = await workspaceService.getMembership(workspaceId, user.id)
-  if (!membership) {
-    return {
-      errorResponse: farmHttpError(ctx, 403, 'You do not have access to this workspace.'),
     }
   }
 
   return {
     user,
-    workspaceId,
-    membershipRole: membership.role,
-    farmRole: toFarmRole(membership.role),
+    workspaceId: resolved.workspaceId,
+    membershipRole: resolved.role,
+    farmRole: toFarmRole(resolved.role),
   }
 }
 

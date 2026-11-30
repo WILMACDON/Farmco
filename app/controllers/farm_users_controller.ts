@@ -15,7 +15,7 @@ export default class FarmUsersController {
     if (!isFarmContext(farm)) return farm.errorResponse
 
     if (!canManageWorkers(farm.membershipRole)) {
-      return farmHttpError(ctx, 403, 'You do not have permission to manage users.')
+      return farmHttpError(ctx, 403, 'You do not have permission to manage users.', '/dashboard')
     }
 
     const search =

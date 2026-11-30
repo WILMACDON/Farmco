@@ -155,7 +155,7 @@ test.group('Farm roles', (group) => {
     response.assertBodyContains({ error: 'This account is inactive.' })
   })
 
-  test('worker GET /users redirects away from users page', async ({ client }) => {
+  test('worker GET /users redirects away from users page', async ({ client, assert }) => {
     const { user: owner, workspace } = await createOwnerWithWorkspace({
       email: 'owner-users-page@example.com',
       password: 'password123',
@@ -172,9 +172,14 @@ test.group('Farm roles', (group) => {
       .get('/users')
       .header('X-Inertia', 'true')
       .header('X-Requested-With', 'XMLHttpRequest')
+      .header('Accept', 'text/html, application/xhtml+xml')
       .loginAs(worker)
       .withSession({ currentWorkspaceId: workspace.id })
+      .redirects(0)
 
-    response.assertRedirectsTo('/dashboard')
+    const location =
+      response.header('location') ?? response.header('x-inertia-location') ?? ''
+    assert.include([303, 409], response.status())
+    assert.include(String(location), '/dashboard')
   })
 })
