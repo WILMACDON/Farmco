@@ -1,7 +1,6 @@
-@import "tailwindcss";
-
 /* Farmco brand: Fraunces (headings/stats) + Inter (body) — per poultry brand guide */
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&display=swap");
+@import "tailwindcss";
 
 /* ================================
    Tailwind v4 Theme Tokens

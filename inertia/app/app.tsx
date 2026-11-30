@@ -4,7 +4,7 @@
 import { resolvePageComponent } from '@adonisjs/inertia/helpers'
 import { createInertiaApp } from '@inertiajs/react'
 import { QueryClientProvider } from '@tanstack/react-query'
-import { hydrateRoot } from 'react-dom/client'
+import { createRoot } from 'react-dom/client'
 import { ErrorBoundary } from '@/components/error-boundary'
 import { Toaster } from '@/components/ui/sonner'
 import { queryClient } from './query'
@@ -21,8 +21,7 @@ createInertiaApp({
   },
 
   setup({ el, App, props }) {
-    hydrateRoot(
-      el,
+    createRoot(el).render(
       <ErrorBoundary>
         <QueryClientProvider client={queryClient}>
           <App {...props} />
