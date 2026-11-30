@@ -22,7 +22,8 @@ export const Auditable: typeof PackageAuditable = (superclass) => {
     const auditedUser = await auditing.getUserForContext()
     const metadata = await auditing.getMetadataForContext()
     const audit = new Audit()
-    audit.id = randomUUID()
+    // Package types id as number; app schema uses string UUIDs
+    audit.id = randomUUID() as unknown as number
     audit.userType = auditedUser?.type ?? null
     audit.userId = auditedUser?.id ?? null
     audit.event = event

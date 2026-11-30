@@ -358,7 +358,7 @@ export default class AuthController {
         return response.badRequest({ error: 'Email is required' })
       }
 
-      user = await User.findBy('email', email)
+      user = (await User.findBy('email', email)) ?? undefined
       if (!user) {
         // Avoid leaking whether the account exists
         return response.ok({
